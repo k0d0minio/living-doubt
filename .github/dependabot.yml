@@ -1,7 +1,7 @@
-# The repo owns this file. The blueprint writes it one time.
-# Security updates only: open-pull-requests-limit 0 stops the version updates. A security
-# update does not count toward that limit. Turn on "Dependabot security updates" in
-# Settings → Code security (the setup stub .icm/setup/dependabot-security.md).
+# dependabot: security updates only. Switch on "Dependabot security updates" in the repository's
+# settings (Code security). The limit 0 keeps version updates off: Dependabot opens no pull
+# request on the monthly schedule. A security update is not under this limit. The gate check is
+# green on a Dependabot pull request, and a person merges it.
 version: 2
 updates:
   - package-ecosystem: npm

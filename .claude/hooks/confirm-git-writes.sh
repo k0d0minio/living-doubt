@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
 # confirm-git-writes.sh — PreToolUse(Bash) guard.
-# The blueprint owns this file (1.0.0-rc18, JAM-439). A render and an update write it to
-# .claude/hooks/ of the repo, and .claude/settings.json of the repo registers it. Do not
-# edit it in a repo: the CI job icm-check fails on a changed copy. A correction is made in
-# the blueprint and comes with the next update. The case rc18-guards.sh of blueprint/tests/
-# tests it.
+# .claude/settings.json of the repo registers it.
 #
 # Doctrine: this machine runs in auto mode, and CLAUDE.md declares outward git work
 # autonomous — "your job ends at git push", PRs open without asking. So the ordinary loop
@@ -21,9 +17,8 @@
 #                              (gh api -X PUT …/merge, gh api -X POST …/merges); the house
 #                              boundary says never merge or release, so the human makes that
 #                              call
-# The REST forms are what .icm/_system/scripts/merge.sh and promote.sh call. The hook reads
-# only the command line the session types, so the scripts, which carry their own gate, stay
-# allowed.
+# The hook reads only the command line the session types, so a script that makes a REST
+# call, and carries its own gate, stays allowed.
 # Everything else git does — add, commit, ordinary push, fetch, merge, stash, checkout,
 # switch, restore, branch, tag, worktree, config, gh pr create — is auto-approved.
 # `worktree` and `config` are deliberately NOT guarded: the built-in worktree flow
